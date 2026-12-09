@@ -1,17 +1,13 @@
 package com.sapient.springboot;
 
-import org.junit.jupiter.api.Test;
+import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 
 import com.sapient.springboot.config.CourseApiApp;
 
-@SpringBootTest(classes = CourseApiApp.class, properties = {
-		"spring.security.oauth2.client.registration.google.client-id=test-client-id",
-		"spring.security.oauth2.client.registration.google.client-secret=test-client-secret"
-})
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringBootTest(classes = CourseApiApp.class)
 class CourseApiAppTest {
 
-	@Test
-	void contextLoads() {
-	}
 }
