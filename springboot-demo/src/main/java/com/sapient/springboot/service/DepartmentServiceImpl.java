@@ -5,11 +5,10 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import com.sapient.springboot.config.DepartmentMapper;
 import com.sapient.springboot.dao.repo.DepartmentDaoImpl;
 import com.sapient.springboot.jpa.JpaDepartment;
 import com.sapient.springboot.model.Department;
-
-import ma.glasnost.orika.MapperFacade;
 
 @Service("DepartmentService")
 public class DepartmentServiceImpl implements DepartmentService {
@@ -18,7 +17,7 @@ public class DepartmentServiceImpl implements DepartmentService {
 	private DepartmentDaoImpl DepartmentDao;
 
 	@Autowired
-	private MapperFacade orikaModelMapper;
+	private DepartmentMapper departmentMapper;
 
 	public DepartmentServiceImpl() {
 		super();
@@ -60,10 +59,10 @@ public class DepartmentServiceImpl implements DepartmentService {
 	}
 
 	private Department entityToModel(JpaDepartment jpaDepartment) {
-		return orikaModelMapper.map(jpaDepartment, Department.class);
+		return departmentMapper.toModel(jpaDepartment);
 	}
 
 	private JpaDepartment modelToEntity(Department department) {
-		return orikaModelMapper.map(department, JpaDepartment.class);
+		return departmentMapper.toEntity(department);
 	}
 }
